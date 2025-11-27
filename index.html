@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paul Anthony L. Mabalot | Portfolio</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0b1120;
+      color: #e5e7eb;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 23, 42, 0.98);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand img {
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+      animation: pulse-glow 2.4s ease-out infinite;
+    }
+
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      background: radial-gradient(circle at top, #1d4ed8 0, transparent 55%),
+        radial-gradient(circle at bottom, #7c3aed 0, transparent 55%);
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(135deg, #60a5fa, #a855f7, #22d3ee);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradient-move 6s ease infinite;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #9ca3af;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 0.75rem;
+      background: rgba(15, 23, 42, 0.7);
+      animation: float-badge 3s ease-in-out infinite;
+    }
+
+    .btn-primary-custom {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border: none;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-outline-custom {
+      border-color: #64748b;
+      color: #e5e7eb;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary-custom:hover,
+    .btn-outline-custom:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .hero-card {
+      border-radius: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.8);
+      animation: float-card 5s ease-in-out infinite;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .custom-card {
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+      height: 100%;
+    }
+
+    .custom-card:hover {
+      transform: translateY(-6px);
+      border-color: #60a5fa;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .badge-skill {
+      font-size: 0.75rem;
+      background: rgba(30, 64, 175, 0.6);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      margin: 0.15rem;
+      color: #e5e7eb;
+    }
+
+    .certificate-card {
+      border-radius: 1rem;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1.5rem;
+      height: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .certificate-card:hover {
+      transform: translateY(-5px);
+      border-color: #a855f7;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.9);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      background: #020617;
+    }
+
+    .footer-link {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: #e5e7eb;
+      text-decoration: underline;
+      transform: translateY(-1px);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3 { transition-delay: 0.3s; }
+
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes float-badge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+
+    @keyframes gradient-move {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <img src="download.jfif" alt="Profile" 
+              style="width:38px; height:38px; object-fit:cover; border-radius:50%;">
+        Paul Anthony L. Mabalot
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div
+        class="collapse navbar-collapse justify-content-end"
+        id="navbarNav"
+      >
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#music">Music</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7 reveal">
+          <div class="pill-badge">
+            👋 Hi, I’m <span class="fw-semibold">Paul Anthony</span>
+          </div>
+          <h1 class="hero-title mb-3">
+            Welcome!!, to my
+            <span class="highlight">Personal Webpage</span> &
+            <span class="highlight">Portfolio</span>
+          </h1>
+          <p class="hero-subtitle mb-4">
+            A passionate and aspiring game designer who loves turning ideas into reality. 
+            I enjoy planning on the overall mechanics of a game or animation
+            and currently a Student at
+            <a href="https://www.facebook.com/EnvergaU/" target="_blank">Enverga University</a>.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#certificates" class="btn btn-primary-custom btn-lg px-4">
+              View Certificates
+            </a>
+            <a href="#contact" class="btn btn-outline-custom btn-lg px-4">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 reveal delay-2">
+          <div class="hero-card p-4 p-md-5 mt-4 mt-lg-0">
+            <h5 class="mb-3">Quick Profile</h5>
+            <p class="mb-4">
+              • Born on: <span class="fw-semibold">August 15, 2003</span><br />
+              • Based in: <span class="fw-semibold">Lucena City, Philippines</span><br />
+              • Current Address: <span class="fw-semibold">Brgy. Ilaya Kalilayan Unisan, Quezon, Philippines</span><br />
+              • Permanent Address: <span class="fw-semibold">16B Nerissa Place Randwick Park, Auckland, New Zealand</span><br />
+              • Focus: Game Design, Game Development and Animation<br />
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5">
+    <div class="container reveal">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">
+            A short introduction about myself and what I do.
+          </p>
+          <p>
+            I am <span class="fw-semibold">Paul Anthony L. Mabalot</span>, an aspiring game designer who
+            enjoys learning and thinking about new concepts and mechanics of a game as well as the world building of it.  
+          </p>
+          <p>
+            I’m always looking for opportunities to grow, collaborate, and
+            learn wonderful game designing techniques as well as the experiences on how to create one.
+          </p>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="custom-card p-3 mb-3">
+            <h6 class="fw-semibold mb-1">What I Love</h6>
+            <p class="small text-secondary mb-0">
+              • Thinking about new game scenarios and mechanics<br />
+              • Creating a unique game<br />
+              • Learning new game ideas & concepts
+            </p>
+          </div>
+
+          <div class="custom-card p-3 mt-3">
+            <h6 class="fw-semibold mb-1">Goals</h6>
+            <p class="small text-secondary mb-0">
+              • Improve game design skills and knowledge<br />
+              • Practice and experience game design in a consistent manner<br />
+              • Work and collaborate with other game designers 
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎵 Spotify Music Section -->
+  <section id="music" class="py-5">
+    <div class="container reveal">
+      <h2 class="section-title text-center">Now Playing</h2>
+      <p class="section-subtitle text-center">
+        Enjoy my playlists while you explore my portfolio.
+      </p>
+
+      <div class="row g-4 justify-content-center">
+        <!-- First playlist -->
+        <div class="col-lg-6">
+          <div class="custom-card p-3">
+            <h5 class="mb-3 text-center">K-Pop Playlist</h5>
+            <iframe style="border-radius:12px"
+              src="https://open.spotify.com/embed/playlist/2EoheVFjqIxgJMb8VnDRtZ?utm_source=generator"
+              width="100%" height="352" frameborder="0" allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Second playlist -->
+        <div class="col-lg-6">
+          <div class="custom-card p-3">
+            <h5 class="mb-3 text-center">Japanese Playlist</h5>
+            <iframe style="border-radius:12px"
+              src="https://open.spotify.com/embed/playlist/0nAJQxdsK0ToL7vLLEWm45?utm_source=generator"
+              width="100%" height="352" frameborder="0" allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" class="py-5">
+    <div class="container reveal">
+      <h2 class="section-title text-center">Certificates</h2>
+      <p class="section-subtitle text-center">
+        My Certifications/Achievements.
+      </p>
+
+      <div class="row g-4">
+
+        <!-- Certificate 1 -->
+        <div class="col-md-4">
+          <div class="certificate-card">
+            <h6 class="fw-semibold mb-1">AI Ethics, Responsible Use, and Creativity</h6>
+            <p class="small text-secondary mb-2">University of Michigan — 2025</p>
+            <p class="small text-secondary mb-2">
+              Completion of an online non-credit course through Coursera.
+            </p>
+            <a href="https://coursera.org/verify/78HDGQBG2QMF" target="_blank" class="text-info small">
+              Verify Certificate
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="col-md-4">
+          <div class="certificate-card">
+            <h6 class="fw-semibold mb-1">Python Basics: Selection and Iteration</h6>
+            <p class="small text-secondary mb-2">Codio — 2025</p>
+            <p class="small text-secondary mb-2">
+              Authorized by Codio and offered through Coursera.
+            </p>
+            <a href="https://coursera.org/verify/745ES88JEE3O" target="_blank" class="text-info small">
+              Verify Certificate
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 3 -->
+        <div class="col-md-4">
+          <div class="certificate-card">
+            <h6 class="fw-semibold mb-1">Python Basic Structures: Lists, Strings, and Files</h6>
+            <p class="small text-secondary mb-2">Codio — 2025</p>
+            <p class="small text-secondary mb-2">
+              Completion of an online course through Coursera.
+            </p>
+            <a href="https://coursera.org/verify/CDQOVAWFESDN" target="_blank" class="text-info small">
+              Verify Certificate
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 4 -->
+        <div class="col-md-4">
+          <div class="certificate-card">
+            <h6 class="fw-semibold mb-1">Introduction to Game Design</h6>
+            <p class="small text-secondary mb-2">California Institute of the Arts — 2025</p>
+            <p class="small text-secondary mb-2">
+              Completed through Coursera, taught by Fran Krause.
+            </p>
+            <a href="https://coursera.org/verify/KUDOJEYU5KNJ" target="_blank" class="text-info small">
+              Verify Certificate
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 5 -->
+        <div class="col-md-4">
+          <div class="certificate-card">
+            <h6 class="fw-semibold mb-1">Build a Webpage with HTML and CSS</h6>
+            <p class="small text-secondary mb-2">Board Infinity — 2025</p>
+            <p class="small text-secondary mb-2">
+              Completed through Coursera, authorized by Board Infinity.
+            </p>
+            <a href="https://coursera.org/verify/N0640FO29EWZ" target="_blank" class="text-info small">
+              Verify Certificate
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container reveal">
+      <h2 class="section-title text-center">Contact</h2>
+      <p class="section-subtitle text-center">
+        Feel free to reach out anytime.
+      </p>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="custom-card p-4 p-md-5 text-center">
+            <h4 class="fw-semibold mb-3">Email Me Directly</h4>
+            <p class="text-secondary mb-4">
+              You can contact me anytime through my personal email below.
+            </p>
+
+            <a href="mailto:paulanthony.mabalot@gmail.com"
+              class="btn btn-primary-custom px-4 py-2">
+              📧 paulanthony.mabalot@gmail.com
+            </a>
+
+            <p class="small text-secondary mt-3 mb-0">
+              Click the button above to open your email app and send me a message.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+      >
+        <div class="small text-secondary">
+          © <span id="year"></span> Paul Anthony L. Mabalot. All rights reserved.
+        </div>
+
+        <div class="d-flex gap-3">
+          <a href="https://www.facebook.com/paulanthony.mabalot/" class="footer-link small">Facebook</a>
+          <a href="https://www.instagram.com/theblackswordsman_15/" class="footer-link small">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Animations & helpers -->
+  <script>
+    // Scroll reveal using IntersectionObserver
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target); // animate once
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Navbar shadow on scroll
+    const navbar = document.querySelector(".navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 10) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    // Dynamic year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
